@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Онлайн визитка школьника</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .form-card, .result-card {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .form-card h2, .result-card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .photo-zone {
+            border: 2px dashed #e0e0e0;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            background: #fafafa;
+        }
+
+        .photo-zone:hover {
+            border-color: #667eea;
+            background: #f5f5ff;
+        }
+
+        .photo-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 10px;
+            display: block;
+        }
+
+        .photo-placeholder {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: white;
+        }
+
+        .btn-generate {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+        }
+
+        .visiting-card {
+            background: linear-gradient(135deg, #f5f7fa, #e9ecef);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .card-flex {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+.card-avatar-placeholder {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: white;
+            border: 4px solid white;
+        }
+
+        .card-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .card-class {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .card-school {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .card-gpa {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .achievements-block {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid rgba(0,0,0,0.1);
+        }
+
+        .achievement-item {
+            background: white;
+            padding: 8px 12px;
+            margin: 8px 0;
+            border-radius: 10px;
+            font-size: 13px;
+            color: #555;
+            border-left: 3px solid #667eea;
+        }
+
+        .btn-download {
+            width: 100%;
+            padding: 12px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-download:hover {
+            background: #219a52;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px;
+            color: #999;
+        }
+
+        .error-field {
+            border-color: #e74c3c !important;
+            background-color: #fee;
+        }
+
+        @media (max-width: 900px) {
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🎓 Онлайн визитка школьника</h1>
+    <div class="two-columns">
+        <div class="form-card">
+            <h2>📝 Создайте визитку</h2>
+            <div class="form-group">
+                <label>Фамилия Имя Отчество *</label>
+                <input type="text" id="fullName" placeholder="Иванов Иван Иванович">
+            </div>
+            <div class="form-group">
+                <label>Класс *</label>
+                <input type="text" id="classGrade" placeholder="9А">
+            </div>
+            <div class="form-group">
+                <label>Школа *</label>
+                <input type="text" id="schoolName" placeholder="МБОУ СОШ №1">
+            </div>
+            <div class="form-group">
+                <label>Средний балл (2-5) *</label>
+                <input type="number" id="avgGrade" step="0.01" min="2" max="5" placeholder="4.75">
+            </div>
+            <div class="form-group">
+                <label>🏆 Достижения</label>
+                <textarea id="achievementsList" placeholder="Победитель олимпиады&#10;Призер конкурса"></textarea>
+            </div>
+            <div class="form-group">
+                <label>📸 Фото</label>
+                <div class="photo-zone" id="photoZone">
+                    <div id="photoPreviewContainer">
+                        <div class="photo-placeholder">👤</div>
+                    </div>
+                    <div style="color:#667eea;">Нажмите для загрузки</div>
+                </div>
+                <input type="file" id="photoFile" accept="image/*" style="display:none">
+            </div>
+            <button class="btn-generate" id="generateBtn">✨ Сгенерировать визитку</button>
+        </div>
+
+        <div class="result-card">
+            <h2>📇 Результат</h2>
+            <div id="resultArea">
+                <div class="empty-state">Заполните форму и нажмите «Сгенерировать»</div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    // Убраны все disabled
+    let currentPhoto = null;
+
+    // Загрузка фото
+    document.getElementById('photoZone').onclick = function() {
+        document.getElementById('photoFile').click();
+    };
+
+    document.getElementById('photoFile').onchange = function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                currentPhoto = event.target.result;
+                document.getElementById('photoPreviewContainer').innerHTML = 
+                    '<img src="' + currentPhoto + '" class="photo-preview" alt="фото">';
+            };
+            reader.readAsDataURL(file);
+        }
+    };
+
+    // Функция генерации визитки
+    function generateCard() {
+        const fullName = document.getElementById('fullName').value.trim();
+        const classGrade = document.getElementById('classGrade').value.trim();
+        const schoolName = document.getElementById('schoolName').value.trim();
+        const avgGrade = document.getElementById('avgGrade').value;
+        const achievements = document.getElementById('achievementsList').value;
+
+        // Проверка обязательных полей
+        if (!fullName) {
+            alert('Введите Фамилию Имя Отчество');
+            document.getElementById('fullName').focus();
+            return;
+        }
+        if (!classGrade) {
+            alert('Введите класс');
+            document.getElementById('classGrade').focus();
+            return;
+        }
+        if (!schoolName) {
+            alert('Введите школу');
+            document.getElementById('schoolName').focus();
+            return;
+        }
+	if (!avgGrade)
+        {
+            alert('Введите средний балл от 2 до 5');
+            document.getElementById('avgGrade').focus();
+            return;
+        }
+
+        let gradeColor = '#4CAF50';
+        if (avgGrade < 3) gradeColor = '#e74c3c';
+        else if (avgGrade < 4) gradeColor = '#f39c12';
+
+        let photoHtml = currentPhoto ? 
+            '<img src="' + currentPhoto + '" class="card-avatar" alt="фото">' : 
+            '<div class="card-avatar-placeholder">👤</div>';
+
+        let achievHtml = '';
+        if (achievements.trim()) {
+            const lines = achievements.split('\n');
+            for (let i = 0; i < lines.length; i++) {
+                if (lines[i].trim()) {
+                    achievHtml += '<div class="achievement-item">🏅 ' + escapeHtml(lines[i]) + '</div>';
+                }
+            }
+        }
+        if (!achievHtml) {
+            achievHtml = '<div class="achievement-item">✨ Достижения не добавлены</div>';
+        }
+
+        const cardHtml = 
+            '<div id="cardToDownload" class="visiting-card">' +
+                '<div class="card-flex">' +
+                    photoHtml +
+                    '<div class="card-info">' +
+                        '<div class="card-name">' + escapeHtml(fullName) + '</div>' +
+                        '<div class="card-class">📚 ' + escapeHtml(classGrade) + ' класс</div>' +
+                        '<div class="card-school">🏫 ' + escapeHtml(schoolName) + '</div>' +
+                        '<div class="card-gpa" style="background: ' + gradeColor + '">⭐ Средний балл: ' + avgGrade + '</div>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="achievements-block">' +
+                    '<h4>🏆 Школьные достижения:</h4>' +
+                    achievHtml +
+                '</div>' +
+            '</div>' +
+            '<button class="btn-download" id="downloadBtn">💾 Скачать как PNG</button>';
+
+        document.getElementById('resultArea').innerHTML = cardHtml;
+
+        const downloadBtn = document.getElementById('downloadBtn');
+        if (downloadBtn) {
+            downloadBtn.onclick = downloadCard;
+        }
+    }
+function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function downloadCard() {
+        const card = document.getElementById('cardToDownload');
+        if (!card) {
+            alert('Сначала сгенерируйте визитку');
+            return;
+        }
+
+        const btn = document.getElementById('downloadBtn');
+        const originalText = btn.innerText;
+        btn.innerText = '⏳ Создание...';
+
+        if (typeof html2canvas === 'undefined') {
+            const script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
+            script.onload = function() {
+                makeScreenshot(card, btn, originalText);
+            };
+            script.onerror = function() {
+                alert('Ошибка загрузки библиотеки. Проверьте интернет.');
+                btn.innerText = originalText;
+            };
+            document.head.appendChild(script);
+        } else {
+            makeScreenshot(card, btn, originalText);
+        }
+    }
+
+    function makeScreenshot(card, btn, originalText) {
+        html2canvas(card, { scale: 2, backgroundColor: '#fff', useCORS: true })
+            .then(function(canvas) {
+                const link = document.createElement('a');
+                const name = document.getElementById('fullName').value.trim() || 'vizitka';
+                link.download = 'vizitka_' + name + '.png';
+                link.href = canvas.toDataURL();
+                link.click();
+                btn.innerText = originalText;
+            })
+            .catch(function() {
+                alert('Ошибка создания скриншота');
+                btn.innerText = originalText;
+            });
+    }
+
+    // Назначаем обработчик на кнопку "Сгенерировать"
+    document.getElementById('generateBtn').onclick = function() {
+        generateCard();
+    };
+
+    // Ограничение ввода среднего балла
+    document.getElementById('avgGrade').oninput = function() {
+        let v = parseFloat(this.value);
+        if (v > 5) this.value = 5;
+        if (v < 2) this.value = 2;
+    };
+
+    console.log('Скрипт загружен, атрибут disabled удалён со всех кнопок');
+</script>
+</body>
+</html>
